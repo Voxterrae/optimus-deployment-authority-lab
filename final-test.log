@@ -1,0 +1,50 @@
+test_01_authorized_release (test_guard.GuardTests.test_01_authorized_release) ... ok
+test_02_copied_artifact_no_permit (test_guard.GuardTests.test_02_copied_artifact_no_permit) ... ok
+test_03_signature_from_untrusted_authority (test_guard.GuardTests.test_03_signature_from_untrusted_authority) ... ok
+test_04_unknown_authority_id (test_guard.GuardTests.test_04_unknown_authority_id) ... ok
+test_05_artifact_modified (test_guard.GuardTests.test_05_artifact_modified) ... ok
+test_06_permit_destination_tampered (test_guard.GuardTests.test_06_permit_destination_tampered) ... ok
+test_07_valid_permit_wrong_target (test_guard.GuardTests.test_07_valid_permit_wrong_target) ... ok
+test_08_wrong_deployer (test_guard.GuardTests.test_08_wrong_deployer) ... ok
+test_09_fork_source_even_signed_by_builder (test_guard.GuardTests.test_09_fork_source_even_signed_by_builder) ... ok
+test_10_unapproved_revision (test_guard.GuardTests.test_10_unapproved_revision) ... ok
+test_11_forged_build_signature (test_guard.GuardTests.test_11_forged_build_signature) ... ok
+test_12_permit_bound_to_other_attestation (test_guard.GuardTests.test_12_permit_bound_to_other_attestation) ... ok
+test_13_permit_bound_to_other_artifact (test_guard.GuardTests.test_13_permit_bound_to_other_artifact) ... ok
+test_14_expired_at_boundary (test_guard.GuardTests.test_14_expired_at_boundary) ... ok
+test_15_not_yet_valid (test_guard.GuardTests.test_15_not_yet_valid) ... ok
+test_16_ttl_excessive (test_guard.GuardTests.test_16_ttl_excessive) ... ok
+test_17_old_policy_epoch (test_guard.GuardTests.test_17_old_policy_epoch) ... ok
+test_18_replay_same_permit (test_guard.GuardTests.test_18_replay_same_permit) ... ok
+test_19_atomic_concurrent_replay (test_guard.GuardTests.test_19_atomic_concurrent_replay) ... ok
+test_20_revoked_permit (test_guard.GuardTests.test_20_revoked_permit) ... ok
+test_21_revoked_authority (test_guard.GuardTests.test_21_revoked_authority) ... ok
+test_22_revoked_builder (test_guard.GuardTests.test_22_revoked_builder) ... ok
+test_23_missing_state_fail_closed (test_guard.GuardTests.test_23_missing_state_fail_closed) ... ok
+test_24_extra_field_rejected (test_guard.GuardTests.test_24_extra_field_rejected) ... ok
+test_25_malformed_signature (test_guard.GuardTests.test_25_malformed_signature) ... ok
+test_26_same_key_roles_denied (test_guard.GuardTests.test_26_same_key_roles_denied) ... ok
+test_27_malformed_clock (test_guard.GuardTests.test_27_malformed_clock) ... ok
+test_28_wrong_record_type (test_guard.GuardTests.test_28_wrong_record_type) ... ok
+test_29_unsigned_build (test_guard.GuardTests.test_29_unsigned_build) ... ok
+test_30_noncanonical_permit_id (test_guard.GuardTests.test_30_noncanonical_permit_id) ... ok
+test_31_untrusted_context_missing (test_guard.GuardTests.test_31_untrusted_context_missing) ... ok
+test_32_state_schema_unavailable (test_guard.GuardTests.test_32_state_schema_unavailable) ... ok
+test_33_invalid_field_type (test_guard.GuardTests.test_33_invalid_field_type) ... ok
+test_34_valid_signature_different_destination (test_guard.GuardTests.test_34_valid_signature_different_destination) ... ok
+test_35_valid_signature_different_deployer (test_guard.GuardTests.test_35_valid_signature_different_deployer) ... ok
+test_36_denial_does_not_consume (test_guard.GuardTests.test_36_denial_does_not_consume) ... ok
+test_44_wire_to_admission (test_guard.GuardTests.test_44_wire_to_admission) ... ok
+test_45_wire_duplicate_rejected_before_consumption (test_guard.GuardTests.test_45_wire_duplicate_rejected_before_consumption) ... ok
+test_37_duplicate_keys_rejected (test_wire.WireTests.test_37_duplicate_keys_rejected) ... ok
+test_38_nested_duplicate_rejected (test_wire.WireTests.test_38_nested_duplicate_rejected) ... ok
+test_39_oversized_input_rejected (test_wire.WireTests.test_39_oversized_input_rejected) ... ok
+test_40_invalid_utf8_rejected (test_wire.WireTests.test_40_invalid_utf8_rejected) ... ok
+test_41_nonobject_rejected (test_wire.WireTests.test_41_nonobject_rejected) ... ok
+test_42_nonfinite_rejected (test_wire.WireTests.test_42_nonfinite_rejected) ... ok
+test_43_valid_object_parsed (test_wire.WireTests.test_43_valid_object_parsed) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.079s
+
+OK

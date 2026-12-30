@@ -1,0 +1,33 @@
+{
+  "schema": "optimus.deployment-authority.lab-receipt.v1",
+  "evaluated_at_utc": "2026-12-30T20:34:45.280058+00:00",
+  "status": "PASS",
+  "python": "3.12.16",
+  "cryptography": "50.0.0",
+  "tests_total": 45,
+  "tests_passed": 45,
+  "tests_failed": 0,
+  "tests_error": 0,
+  "tests_skipped": 0,
+  "scope": "synthetic inputs with actual Ed25519 verification, local SQLite",
+  "physical_google_test": false,
+  "actual_cloud_deployment": false,
+  "provider_api_calls_by_lab": 0,
+  "production_signatures": 0,
+  "source_sha256": {
+    "guard.py": "d68e44f95e47b15e85e74281cf2c7e0828801d2c0480c32f6e6b16485eeb99ba",
+    "tests/test_guard.py": "418da91861491733091fbeb27caa676ea0b5ed3edc39234734e60e0869481634",
+    "tests/test_wire.py": "9415ef652bd2ae07252b3536dbc94ba1ab8fdb7d68029b0b85579c9b6feadcdb"
+  },
+  "red_baseline": {
+    "initial_tests": 36,
+    "initial_failures": 36,
+    "wire_tests": 7,
+    "wire_failures": 1
+  },
+  "limits": [
+    "trusted injected context and policy",
+    "local state; no rollback-resistant distributed storage",
+    "no platform integration or independent audit"
+  ]
+}

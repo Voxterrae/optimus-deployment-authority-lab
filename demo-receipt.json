@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "scope": "local synthetic target; no executable artifact",
+  "no_permit": {
+    "decision": "DENY",
+    "reason": "INVALID_WIRE"
+  },
+  "copied_pipeline": {
+    "decision": "DENY",
+    "reason": "UNAUTHENTICATED_CONTEXT"
+  },
+  "concurrent_requests": 8,
+  "accepted": 1,
+  "replay_denials": 7,
+  "consumed": 1,
+  "simulated_effects": 1,
+  "wrong_recovery": {
+    "decision": "DENY",
+    "reason": "RECEIPT_NOT_FOUND_OR_MISMATCH"
+  },
+  "recovered_original": {
+    "decision": "RECOVERED",
+    "reason": "PRIOR_COMMITTED_RECEIPT",
+    "receipt": {
+      "body": {
+        "artifact_sha256": "6d5c79ec50eccc0eb02745ca2ed1c64e571c01250fd46ba2183dd56a549a36d7",
+        "committed_at": 1798660000,
+        "destination": "lab-project/production",
+        "epoch": 1,
+        "permit_id": "b18be721-72af-4221-9142-919079622e17",
+        "principal": "trusted-ci",
+        "receipt_key_sha256": "b2bd12588879d9e3446952d1d9850b0ed6abd4bc48a9aa146618f2887d4a8069",
+        "request_sha256": "226f526f3622ad26d60ca12b33da7dc0cedb6f07aad52b7998c7496af26ea0e4",
+        "type": "simulated-deployment-v2"
+      },
+      "signature": "Ga32rSvGK727+MP4TX8KsZDi2n9rZcvGDclteyts619ZwoKoIko9EK82gNZsJ1PyDcj32+xy0mqHpFJwLOuXBA=="
+    }
+  },
+  "ephemeral_receipt_public_key_base64": "AQy6+mIC30Tlkau3Bk30iSjX63ZWhxKXRmwvf/8SAsY="
+}

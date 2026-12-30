@@ -36,6 +36,11 @@ test_35_valid_signature_different_deployer (test_guard.GuardTests.test_35_valid_
 test_36_denial_does_not_consume (test_guard.GuardTests.test_36_denial_does_not_consume) ... ok
 test_44_wire_to_admission (test_guard.GuardTests.test_44_wire_to_admission) ... ok
 test_45_wire_duplicate_rejected_before_consumption (test_guard.GuardTests.test_45_wire_duplicate_rejected_before_consumption) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.071s
+
+OK
 test_37_duplicate_keys_rejected (test_wire.WireTests.test_37_duplicate_keys_rejected) ... ok
 test_38_nested_duplicate_rejected (test_wire.WireTests.test_38_nested_duplicate_rejected) ... ok
 test_39_oversized_input_rejected (test_wire.WireTests.test_39_oversized_input_rejected) ... ok
@@ -45,6 +50,54 @@ test_42_nonfinite_rejected (test_wire.WireTests.test_42_nonfinite_rejected) ... 
 test_43_valid_object_parsed (test_wire.WireTests.test_43_valid_object_parsed) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 0.079s
+Ran 7 tests in 0.000s
+
+OK
+test_admin_cannot_reinitialize_existing_state (test_adapter.AdapterTests.test_admin_cannot_reinitialize_existing_state) ... ok
+test_attacker_signed_permit (test_adapter.AdapterTests.test_attacker_signed_permit) ... ok
+test_bad_clock_denied (test_adapter.AdapterTests.test_bad_clock_denied) ... ok
+test_clock_is_checked_inside_write_transaction (test_adapter.AdapterTests.test_clock_is_checked_inside_write_transaction) ... ok
+test_clone_source_owner_signed_but_wrong_repository (test_adapter.AdapterTests.test_clone_source_owner_signed_but_wrong_repository) ... ok
+test_copy_no_permit (test_adapter.AdapterTests.test_copy_no_permit) ... ok
+test_copy_valid_artifact_wrong_principal (test_adapter.AdapterTests.test_copy_valid_artifact_wrong_principal) ... ok
+test_denial_preserves_valid_permit (test_adapter.AdapterTests.test_denial_preserves_valid_permit) ... ok
+test_expired (test_adapter.AdapterTests.test_expired) ... ok
+test_fingerprint_boundaries (test_adapter.AdapterTests.test_fingerprint_boundaries) ... ok
+test_independent_receipt_key_builder_required (test_adapter.AdapterTests.test_independent_receipt_key_builder_required) ... ok
+test_independent_receipt_key_required (test_adapter.AdapterTests.test_independent_receipt_key_required) ... ok
+test_invalid_state_schema (test_adapter.AdapterTests.test_invalid_state_schema) ... ok
+test_legacy_admission_cannot_consume_adapter_state (test_adapter.AdapterTests.test_legacy_admission_cannot_consume_adapter_state) ... ok
+test_lost_reply_exact_recovery (test_adapter.AdapterTests.test_lost_reply_exact_recovery) ... ok
+test_missing_context (test_adapter.AdapterTests.test_missing_context) ... ok
+test_missing_state_denied_no_auto_creation (test_adapter.AdapterTests.test_missing_state_denied_no_auto_creation) ... ok
+test_oversize_wire (test_adapter.AdapterTests.test_oversize_wire) ... ok
+test_parallel_one_effect (test_adapter.AdapterTests.test_parallel_one_effect) ... ok
+test_receipt_signature_tamper (test_adapter.AdapterTests.test_receipt_signature_tamper) ... ok
+test_recovery_after_expiry_and_revocation (test_adapter.AdapterTests.test_recovery_after_expiry_and_revocation) ... ok
+test_recovery_consumption_corruption (test_adapter.AdapterTests.test_recovery_consumption_corruption) ... ok
+test_recovery_new_untrusted_key (test_adapter.AdapterTests.test_recovery_new_untrusted_key) ... ok
+test_recovery_tampered_stored_receipt (test_adapter.AdapterTests.test_recovery_tampered_stored_receipt) ... ok
+test_recovery_unknown_id (test_adapter.AdapterTests.test_recovery_unknown_id) ... ok
+test_recovery_wrong_context (test_adapter.AdapterTests.test_recovery_wrong_context) ... ok
+test_recovery_wrong_destination (test_adapter.AdapterTests.test_recovery_wrong_destination) ... ok
+test_recovery_wrong_hash (test_adapter.AdapterTests.test_recovery_wrong_hash) ... ok
+test_replay_no_second_effect (test_adapter.AdapterTests.test_replay_no_second_effect) ... ok
+test_revoked_authority (test_adapter.AdapterTests.test_revoked_authority) ... ok
+test_revoked_builder (test_adapter.AdapterTests.test_revoked_builder) ... ok
+test_revoked_permit (test_adapter.AdapterTests.test_revoked_permit) ... ok
+test_rollback_effect_failure_keeps_permit_available (test_adapter.AdapterTests.test_rollback_effect_failure_keeps_permit_available) ... ok
+test_second_proper_permit_is_distinct (test_adapter.AdapterTests.test_second_proper_permit_is_distinct) ... ok
+test_signed_old_epoch (test_adapter.AdapterTests.test_signed_old_epoch) ... ok
+test_signed_unapproved_revision (test_adapter.AdapterTests.test_signed_unapproved_revision) ... ok
+test_signed_wrong_deployer (test_adapter.AdapterTests.test_signed_wrong_deployer) ... ok
+test_signed_wrong_destination (test_adapter.AdapterTests.test_signed_wrong_destination) ... ok
+test_tampered_bytes (test_adapter.AdapterTests.test_tampered_bytes) ... ok
+test_target_never_executes_artifact (test_adapter.AdapterTests.test_target_never_executes_artifact) ... ok
+test_valid_effect_and_receipt (test_adapter.AdapterTests.test_valid_effect_and_receipt) ... ok
+test_wire_duplicate (test_adapter.AdapterTests.test_wire_duplicate) ... ok
+test_wrong_target (test_adapter.AdapterTests.test_wrong_target) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.140s
 
 OK

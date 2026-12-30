@@ -100,6 +100,8 @@ def consume(state_path, permit_id, artifact_hash, now, policy):
     try:
         path=Path(state_path).resolve()
         db=sqlite3.connect(path.as_uri()+"?mode=rw",uri=True,timeout=5,isolation_level=None)
+        if db.execute("PRAGMA application_id").fetchone()[0]!=0 or db.execute("PRAGMA user_version").fetchone()[0]!=0:
+            return answer("STATE_UNAVAILABLE")
         db.execute("BEGIN IMMEDIATE")
         row=db.execute("SELECT 1 FROM revoked WHERE (kind='permit' AND value=?) OR (kind='key' AND value IN (?,?))",
                        (permit_id,policy["builder_id"],policy["authority_id"])).fetchone()
@@ -121,43 +123,51 @@ def consume(state_path, permit_id, artifact_hash, now, policy):
         if db is not None:
             db.close()
 
-def check(artifact,attestation,permit,context,now,policy,state_path):
-    """Check one synthetic admission; trusted policy/context are injected by the harness."""
+def _validate(artifact,attestation,permit,context,now,policy):
+    """Internal validation only. None means valid, never an authorization or deployment."""
     if not policy_ok(policy):
-        return answer("INVALID_POLICY")
+        return "INVALID_POLICY"
     if type(artifact) is not bytes:
-        return answer("INVALID_ARTIFACT")
+        return "INVALID_ARTIFACT"
     if not exact(context,{"destination","deployer"}) or not all(string(v) for v in context.values()):
-        return answer("INVALID_CONTEXT")
+        return "INVALID_CONTEXT"
     if not envelope_ok(attestation) or not envelope_ok(permit):
-        return answer("INVALID_ENVELOPE")
+        return "INVALID_ENVELOPE"
     a,p=attestation["body"],permit["body"]
     if not attestation_ok(a) or not permit_ok(p):
-        return answer("INVALID_SCHEMA")
+        return "INVALID_SCHEMA"
     if attestation["key_id"]!=policy["builder_id"] or permit["key_id"]!=policy["authority_id"] or a["builder_id"]!=policy["builder_id"]:
-        return answer("UNTRUSTED_SIGNER")
+        return "UNTRUSTED_SIGNER"
     if not verify("attestation",attestation,policy["builder_key"]):
-        return answer("INVALID_BUILD_SIGNATURE")
+        return "INVALID_BUILD_SIGNATURE"
     if not verify("permit",permit,policy["authority_key"]):
-        return answer("INVALID_PERMIT_SIGNATURE")
+        return "INVALID_PERMIT_SIGNATURE"
     computed=digest(artifact)
     if not same(a["artifact_sha256"],computed) or not same(p["artifact_sha256"],computed):
-        return answer("ARTIFACT_MISMATCH")
+        return "ARTIFACT_MISMATCH"
     if not same(p["attestation_sha256"],digest(canonical(attestation))):
-        return answer("ATTESTATION_MISMATCH")
+        return "ATTESTATION_MISMATCH"
     if a["repository_id"]!=policy["repository_id"]:
-        return answer("SOURCE_MISMATCH")
+        return "SOURCE_MISMATCH"
     if a["revision"] not in policy["revisions"]:
-        return answer("REVISION_MISMATCH")
+        return "REVISION_MISMATCH"
     if p["epoch"]!=policy["epoch"]:
-        return answer("POLICY_MISMATCH")
+        return "POLICY_MISMATCH"
     if not (p["destination"]==context["destination"]==policy["destination"]):
-        return answer("DESTINATION_MISMATCH")
+        return "DESTINATION_MISMATCH"
     if not (p["deployer"]==context["deployer"]==policy["deployer"]):
-        return answer("DEPLOYER_MISMATCH")
+        return "DEPLOYER_MISMATCH"
     if not integer(now) or not p["issued_at"]<=now<p["expires_at"] or not 0<p["expires_at"]-p["issued_at"]<=policy["max_ttl"]:
-        return answer("TIME_INVALID")
-    return consume(state_path,p["permit_id"],computed,now,policy)
+        return "TIME_INVALID"
+    return None
+
+
+def check(artifact,attestation,permit,context,now,policy,state_path):
+    """0.1 admission-only API, preserved. Adapter uses _validate inside its own transaction."""
+    reason=_validate(artifact,attestation,permit,context,now,policy)
+    if reason is not None:
+        return answer(reason)
+    return consume(state_path,permit["body"]["permit_id"],digest(artifact),now,policy)
 
 def decode_wire(raw):
     """Parse bounded wire input before check; reject duplicate keys and ambiguous numeric forms."""

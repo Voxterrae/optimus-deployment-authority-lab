@@ -1,33 +1,64 @@
 {
-  "schema": "optimus.deployment-authority.lab-receipt.v1",
-  "evaluated_at_utc": "2026-12-30T20:34:45.280058+00:00",
+  "schema": "optimus.deployment-authority.lab-receipt.v2",
+  "evaluated_at_utc": "2026-12-30T23:49:37.647387+00:00",
   "status": "PASS",
   "python": "3.12.16",
   "cryptography": "50.0.0",
-  "tests_total": 45,
-  "tests_passed": 45,
-  "tests_failed": 0,
-  "tests_error": 0,
-  "tests_skipped": 0,
-  "scope": "synthetic inputs with actual Ed25519 verification, local SQLite",
-  "physical_google_test": false,
+  "tests": {
+    "total": 88,
+    "passed": 88,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "regression_guard": {
+    "total": 38,
+    "passed": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "regression_wire": {
+    "total": 7,
+    "passed": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_adapter": {
+    "total": 43,
+    "passed": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": "synthetic inputs with actual Ed25519 verification, SQLite transaction and signed simulated deployment receipts",
+  "production_validation": false,
+  "physical_x270_validation": false,
+  "google_validation": false,
   "actual_cloud_deployment": false,
   "provider_api_calls_by_lab": 0,
   "production_signatures": 0,
   "source_sha256": {
-    "guard.py": "d68e44f95e47b15e85e74281cf2c7e0828801d2c0480c32f6e6b16485eeb99ba",
+    "guard.py": "faa5251753f809f9ac120b44bb4ddc4a67715abf199e2811c9434a1ecf847f86",
+    "adapter.py": "31d796f163218c12dd933619aadc36b12f8eabe123b5079a761afa4cecad13d5",
+    "verify_lab.py": "2907cb5edcecbc8286bc12f00b99edaba09e04c9340648eb0638669a4454425a",
+    "demo.py": "c109c77164ee36bfd0294c6e5941b8509c47e23890fcfce79d7e1abe9eb7da12",
+    "tests/test_adapter.py": "b7b27a42edacb5d6d5f6f9f880506ebfd58c8ebc74bd66ab6f4d7985425f27ca",
     "tests/test_guard.py": "418da91861491733091fbeb27caa676ea0b5ed3edc39234734e60e0869481634",
     "tests/test_wire.py": "9415ef652bd2ae07252b3536dbc94ba1ab8fdb7d68029b0b85579c9b6feadcdb"
   },
+  "baseline_source": "https://github.com/Voxterrae/optimus-deployment-authority-lab/tree/893cc2f15f44f30aeb53ead3a10c31bd67caad69",
   "red_baseline": {
-    "initial_tests": 36,
-    "initial_failures": 36,
-    "wire_tests": 7,
-    "wire_failures": 1
+    "initial_adapter_cases": 30,
+    "failures": 12,
+    "errors": 0,
+    "legacy_entrypoint_regression_failures": 1
   },
   "limits": [
-    "trusted injected context and policy",
+    "trusted injected identity and time",
     "local state; no rollback-resistant distributed storage",
-    "no platform integration or independent audit"
+    "same-transaction simulated effect, no real provider or remote reconciliation",
+    "no independent audit or OS-level isolation demonstration"
   ]
 }
